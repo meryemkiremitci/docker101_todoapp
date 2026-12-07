@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapılacaklar</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    form { display: flex; gap: 8px; margin-bottom: 20px; }
+    input[type=text] { flex: 1; padding: 8px; }
+    button { padding: 8px 14px; cursor: pointer; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #ddd; }
+    .yapildi { text-decoration: line-through; color: #888; }
+    a { margin-left: 10px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Yapılacaklar (Docker'da)</h1>
+
+  <form action="/ekle" method="post">
+    <input type="text" name="baslik" placeholder="Yeni görev..." required>
+    <button type="submit">Ekle</button>
+  </form>
+
+  <ul>
+    {% for g in gorevler %}
+      <li>
+        <span class="{{ 'yapildi' if g.yapildi else '' }}">{{ g.baslik }}</span>
+        <span>
+          <a href="/tamamla/{{ loop.index0 }}">✔</a>
+          <a href="/sil/{{ loop.index0 }}">✖</a>
+        </span>
+      </li>
+    {% else %}
+      <li>Henüz görev yok.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
